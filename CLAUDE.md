@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Early v0.1. `docs/` is the spec, and it is local only (gitignored), never committed. Read the relevant doc before implementing a component, and flag any change that departs from it instead of silently diverging.
+v0.4.0 is released: recording, replay, budgets and routing, and the approval gate. `CHANGELOG.md` lists what shipped. `docs/` is the spec, and it is local only (gitignored), never committed. Read the relevant doc before implementing a component, and flag any change that departs from it instead of silently diverging.
 
 - `docs/Architecture.md`: components, key flows, release mapping (v0.1 to v0.4), ADRs 001 to 007
 - `docs/FDD.md`: functional requirements (FR-R*, FR-P*, FR-B*, FR-G*) with acceptance criteria
@@ -12,7 +12,7 @@ Early v0.1. `docs/` is the spec, and it is local only (gitignored), never commit
 
 `docs/PLAN.md` tracks the work: every change maps to one plan row (with its FR ids and SDD section). Before starting work that has no row, or that departs from the spec, stop and ask; once decided, update the spec and the plan in the same change. Update the row's status when it lands. Commit bodies name the plan row and FR ids.
 
-Build releases in order. Don't implement v0.2+ components (replay, policy, approvals) while working on v0.1 unless asked.
+Every release planned in `docs/` (v0.1 to v0.4) has shipped. New features need a plan row first.
 
 ## Commands
 
@@ -49,7 +49,7 @@ ruff excludes `docs/` on purpose (it would reformat the specs' code blocks).
 
 ## Testing
 
-- The "reference agent" is a small LangGraph agent, to be built in this repo, whose tools come from Heptapod's tool registry. Heptapod is the user's own project (https://github.com/swap-mitra/heptapod, local checkout `C:\projects\adapter-kit`). It needs Python 3.12+ and Heptapod's mock backends, so it runs as a separate dogfooding suite, never in the unit tests. Build it when the LangChain adapter is built, not before. Heptapod's own `agent/runtime.py` loop is not the reference agent.
+- The "reference agent" is a small LangGraph agent in `dogfood/`, whose tools come from Heptapod's tool registry. Heptapod is the user's own project (https://github.com/swap-mitra/heptapod, local checkout `../adapter-kit`). It needs Python 3.12+ and Heptapod's mock backends, so it runs as a separate dogfooding suite, never in the unit tests. Heptapod's own `agent/runtime.py` loop is not the reference agent.
 
 - SDK contract tests run against the real OpenAI and Anthropic SDKs with the mock transport of the HTTP library each uses (openai 3.x uses `httpx2`, so `httpx2.MockTransport`).
 - Every row of the SDD failure table gets a fault-injection test.
